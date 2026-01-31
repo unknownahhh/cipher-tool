@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>3-Column Cipher Tool</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    background: rgba(0,0,0,0.75);
+    padding: 30px;
+    border-radius: 20px;
+    width: 480px;
+    box-shadow: 0 0 30px #00fff7;
+    text-align: center;
+  }
+
+  h1 {
+    color: #00fff7;
+    text-shadow: 0 0 10px #00fff7;
+    margin-bottom: 20px;
+  }
+
+  textarea {
+    width: 100%;
+    border-radius: 12px;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    margin-top: 10px;
+    resize: none;
+    outline: none;
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    box-shadow: inset 0 0 10px #00fff7;
+  }
+
+  button {
+    width: 48%;
+    margin: 10px 1%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #00fff7;
+    color: #000;
+    box-shadow: 0 0 15px #00fff7;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #00d1c1;
+    box-shadow: 0 0 25px #00d1c1;
+  }
+
+  .section {
+    margin-top: 20px;
+  }
+
+  .label {
+    font-size: 14px;
+    color: #a0f0f0;
+    margin-bottom: 5px;
+    display: block;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>3-Column Cipher Tool</h1>
+
+  <div class="section">
+    <span class="label">Input Message / Cipher</span>
+    <textarea id="input" rows="3" placeholder="Type message or cipher here..."></textarea>
+  </div>
+
+  <div class="section">
+    <button onclick="encrypt()">Encrypt</button>
+    <button onclick="decrypt()">Decrypt</button>
+  </div>
+
+  <div class="section">
+    <span class="label">Cipher Output</span>
+    <textarea id="cipher" rows="3" readonly></textarea>
+  </div>
+
+  <div class="section">
+    <span class="label">Decrypted Output</span>
+    <textarea id="decrypted" rows="3" readonly></textarea>
+  </div>
+</div>
+
+<script>
+function encrypt() {
+  let text = document.getElementById("input").value
+    .toUpperCase()
+    .replace(/[^A-Z]/g, "");
+
+  let cols = ["", "", ""];
+
+  for (let i = 0; i < text.length; i++) {
+    cols[i % 3] += text[i];
+  }
+
+  let cipherText = cols[0] + " " + cols[1] + " " + cols[2];
+  document.getElementById("cipher").value = cipherText;
+  document.getElementById("decrypted").value = ""; // clear decrypted box
+}
+
+function decrypt() {
+  let cipher = document.getElementById("input").value
+    .replace(/[^A-Z]/g, ""); // remove spaces
+
+  let len = cipher.length;
+  let colLength = Math.ceil(len / 3);
+
+  let col1 = cipher.slice(0, colLength);
+  let col2 = cipher.slice(colLength, colLength*2);
+  let col3 = cipher.slice(colLength*2);
+
+  let result = "";
+  for (let i = 0; i < colLength; i++) {
+    if (col1[i]) result += col1[i];
+    if (col2[i]) result += col2[i];
+    if (col3[i]) result += col3[i];
+  }
+
+  document.getElementById("decrypted").value = result;
+  document.getElementById("cipher").value = ""; // clear cipher box
+}
+</script>
+
+</body>
+</html>
